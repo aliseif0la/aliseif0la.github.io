@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-lang="ar">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Block Master: Gravity</title>
+    <meta name="description"
+        content="Block Master: Gravity - a modern block puzzle game where pieces fall with real gravity after every cleared line.">
+    <link rel="icon" href="icon.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="nav">
+        <div class="container nav-inner">
+            <a class="brand" href="#">
+                <img src="icon.png" alt="Block Master: Gravity">
+                <span>Block Master: Gravity</span>
+            </a>
+            <div class="nav-actions">
+                <a href="privacy.html"><span class="ar">سياسة الخصوصية</span><span class="en">Privacy Policy</span></a>
+                <button class="lang-btn" id="langBtn" type="button">English</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <img class="hero-icon" src="icon.png" alt="Block Master: Gravity icon">
+                <h1>Block Master: Gravity</h1>
+                <p class="lead">
+                    <span class="ar">لعبة بلوكات عصرية، القطع فيها بتقع بجاذبية حقيقية بعد كل صف بتمسحه.</span>
+                    <span class="en">A modern block puzzle where pieces fall with real gravity after every line you
+                        clear.</span>
+                </p>
+                <!-- لما اللعبة تتنشر: غيّر # برابط المتجر وامسح كلاس disabled -->
+                <a class="btn disabled" href="#">
+                    <span class="ar">قريبًا على Google Play</span>
+                    <span class="en">Coming soon on Google Play</span>
+                </a>
+            </div>
+        </section>
+
+        <section>
+            <div class="container">
+                <h2 class="title"><span class="ar">مميزات اللعبة</span><span class="en">Features</span></h2>
+                <div class="grid">
+                    <div class="card">
+                        <div class="ico">🧱</div>
+                        <h3><span class="ar">جاذبية حقيقية</span><span class="en">Real gravity</span></h3>
+                        <p>
+                            <span class="ar">بعد مسح الصف، القطع المتبقية بتقع كأجسام صلبة وممكن تعمل مسح متتالي.</span>
+                            <span class="en">After a line clears, the remaining pieces fall as solid bodies and can
+                                trigger chain clears.</span>
+                        </p>
+                    </div>
+                    <div class="card">
+                        <div class="ico">🧩</div>
+                        <h3><span class="ar">أشكال متنوعة</span><span class="en">Many shapes</span></h3>
+                        <p>
+                            <span class="ar">أشكال إضافية بتظهر تدريجيًا مع زيادة المستوى، وكمان تقدر تختار وضع
+                                اللعب.</span>
+                            <span class="en">Extra shapes unlock gradually as your level grows, and you can choose your
+                                play mode.</span>
+                        </p>
+                    </div>
+                    <div class="card">
+                        <div class="ico">💾</div>
+                        <h3><span class="ar">Hold والقطعة الجاية</span><span class="en">Hold &amp; next piece</span>
+                        </h3>
+                        <p>
+                            <span class="ar">احتفظ بقطعة لوقت مناسب، وشوف القطعة الجاية، وخلّي الظل يوريك مكان
+                                النزول.</span>
+                            <span class="en">Save a piece for later, preview the next one, and use the ghost to aim your
+                                drop.</span>
+                        </p>
+                    </div>
+                    <div class="card">
+                        <div class="ico">🌍</div>
+                        <h3><span class="ar">عربي وإنجليزي</span><span class="en">Arabic &amp; English</span></h3>
+                        <p>
+                            <span class="ar">واجهة كاملة بالعربي والإنجليزي، مع دعم الاتجاهين.</span>
+                            <span class="en">Fully localized in Arabic and English, with right-to-left support.</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>
+                <a href="privacy.html"><span class="ar">سياسة الخصوصية</span><span class="en">Privacy Policy</span></a>
+                <a href="mailto:aliseif201173.an@gmail.com"><span class="ar">تواصل معنا</span><span
+                        class="en">Contact</span></a>
+            </p>
+            <p style="margin-top:10px">© 2026 Block Master: Gravity</p>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            var html = document.documentElement;
+            var btn = document.getElementById('langBtn');
+            function setLang(l) {
+                html.setAttribute('data-lang', l);
+                html.setAttribute('lang', l);
+                html.setAttribute('dir', l === 'ar' ? 'rtl' : 'ltr');
+                btn.textContent = l === 'ar' ? 'English' : 'العربية';
+                try {localStorage.setItem('lang', l);} catch (e) { }
+            }
+            var saved = null;
+            try {saved = localStorage.getItem('lang');} catch (e) { }
+            var initial = saved || ((navigator.language || 'en').toLowerCase().indexOf('ar') === 0 ? 'ar' : 'en');
+            setLang(initial);
+            btn.addEventListener('click', function () {
+                setLang(html.getAttribute('data-lang') === 'ar' ? 'en' : 'ar');
+            });
+        })();
+    </script>
+</body>
+
+</html>
